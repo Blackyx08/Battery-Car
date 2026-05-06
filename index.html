@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elektroauto Stromkosten-Rechner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>⚡ Elektroauto Stromkosten-Rechner</h1>
+        
+        <div class="card">
+            <h2>Fahrzeugeinstellungen</h2>
+            <div class="form-group">
+                <label for="carModel">Fahrzeugmodell:</label>
+                <input type="text" id="carModel" placeholder="z.B. Tesla Model 3" value="Mein E-Auto">
+            </div>
+            
+            <div class="form-group">
+                <label for="batteryCapacity">Batteriekapazität (kWh):</label>
+                <input type="number" id="batteryCapacity" placeholder="z.B. 75" value="75" step="0.1" min="0">
+            </div>
+
+            <div class="form-group">
+                <label for="efficiency">Verbrauch (kWh/100km):</label>
+                <input type="number" id="efficiency" placeholder="z.B. 15" value="15" step="0.1" min="0">
+            </div>
+            
+            <button class="btn-save" onclick="saveSettings()">Einstellungen speichern</button>
+        </div>
+
+        <div class="card">
+            <h2>Stromtarif</h2>
+            <div class="form-group">
+                <label for="electricityPrice">Strompreis (€/kWh):</label>
+                <input type="number" id="electricityPrice" placeholder="z.B. 0.30" value="0.30" step="0.01" min="0">
+            </div>
+            
+            <div class="form-group">
+                <label for="currencySymbol">Währung:</label>
+                <input type="text" id="currencySymbol" placeholder="€" value="€" maxlength="2">
+            </div>
+
+            <button class="btn-save" onclick="saveTariff()">Tarif speichern</button>
+        </div>
+
+        <div class="card">
+            <h2>Ladestand & Berechnungen</h2>
+            
+            <div class="form-group">
+                <label for="chargePercentage">Aktueller Ladestand (%):</label>
+                <input type="range" id="chargePercentage" min="0" max="100" value="50" 
+                       oninput="updateChargeDisplay()" class="slider">
+                <div class="charge-display">
+                    <span id="chargeValue">50</span>% <span id="chargeKwh"></span>
+                </div>
+            </div>
+
+            <div class="results">
+                <div class="result-item">
+                    <span class="label">Verfügbare Energie:</span>
+                    <span class="value" id="energyAvailable">-</span>
+                </div>
+
+                <div class="result-item">
+                    <span class="label">Stromkosten pro kWh:</span>
+                    <span class="value" id="costPerKwh">-</span>
+                </div>
+
+                <div class="result-item">
+                    <span class="label">Kosten bis zur Entladung:</span>
+                    <span class="value" id="costUntilEmpty">-</span>
+                </div>
+
+                <div class="result-item highlight">
+                    <span class="label">Monatliche Stromkosten:</span>
+                    <span class="value" id="monthlyCost">-</span>
+                </div>
+
+                <div class="result-item">
+                    <span class="label">Reichweite (ca. km):</span>
+                    <span class="value" id="range">-</span>
+                </div>
+
+                <div class="result-item">
+                    <span class="label">Monatliche Reichweite (ca. km):</span>
+                    <span class="value" id="monthlyRange">-</span>
+                </div>
+            </div>
+
+            <button class="btn-calculate" onclick="calculateCosts()">Berechnen</button>
+        </div>
+
+        <div class="card info">
+            <h3>ℹ️ Annahmen für die Berechnung:</h3>
+            <ul>
+                <li>Monatliche Fahrleistung: 1.000 km (durchschnittlich)</li>
+                <li>Die Reichweite wird basierend auf Ladestand und Verbrauch berechnet</li>
+                <li>Ladeverluste sind nicht berücksichtigt</li>
+            </ul>
+        </div>
+
+        <div class="card history">
+            <h2>Berechnungsverlauf</h2>
+            <div id="historyList" class="history-list"></div>
+            <button class="btn-clear" onclick="clearHistory()">Verlauf löschen</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
